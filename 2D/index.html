@@ -28,7 +28,8 @@ require([
   "esri/Graphic",
   "esri/geometry/Point",
   "esri/geometry/Polyline",
-  "esri/geometry/Polygon"
+  "esri/geometry/Polygon",
+  "esri/Color" // For color
 ], function (
   Map,
   MapView,
@@ -36,7 +37,8 @@ require([
   Graphic,
   Point,
   Polyline,
-  Polygon
+  Polygon,
+  Color
 ) {
 
   /* =======================
@@ -45,168 +47,168 @@ require([
   const geojsonData = {
     "type": "FeatureCollection",
     "features": [
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            106.6853651,
-            10.7684837,
-            0
-          ]
-        },
-        "properties": {
-          "name": "Tu Du Hospital",
-          "styleUrl": "#icon-1899-0288D1-nodesc",
-          "icon-opacity": 1,
-          "icon-color": "#0288d1",
-          "icon-scale": 1,
-          "icon-offset": [
-            32,
-            64
-          ],
-          "icon-offset-units": [
-            "pixels",
-            "insetPixels"
-          ],
-          "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            106.6595131,
-            10.7578646,
-            0
-          ]
-        },
-        "properties": {
-          "name": "Cho Ray Hospital",
-          "styleUrl": "#icon-1899-0288D1-nodesc",
-          "icon-opacity": 1,
-          "icon-color": "#0288d1",
-          "icon-scale": 1,
-          "icon-offset": [
-            32,
-            64
-          ],
-          "icon-offset-units": [
-            "pixels",
-            "insetPixels"
-          ],
-          "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            106.6812751,
-            10.7740246,
-            0
-          ]
-        },
-        "properties": {
-          "name": "Binh Dan Hospital",
-          "styleUrl": "#icon-1899-0288D1-nodesc",
-          "icon-opacity": 1,
-          "icon-color": "#0288d1",
-          "icon-scale": 1,
-          "icon-offset": [
-            32,
-            64
-          ],
-          "icon-offset-units": [
-            "pixels",
-            "insetPixels"
-          ],
-          "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            106.6713769,
-            10.7717971,
-            0
-          ]
-        },
-        "properties": {
-          "name": "Vạn Hạnh General Hospital",
-          "styleUrl": "#icon-1899-0288D1-nodesc",
-          "icon-opacity": 1,
-          "icon-color": "#0288d1",
-          "icon-scale": 1,
-          "icon-offset": [
-            32,
-            64
-          ],
-          "icon-offset-units": [
-            "pixels",
-            "insetPixels"
-          ],
-          "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            106.6577578,
-            10.7707138,
-            0
-          ]
-        },
-        "properties": {
-          "name": "District 11 Fire Fighting and Prevention Police Department",
-          "styleUrl": "#icon-1899-0288D1-nodesc",
-          "icon-opacity": 1,
-          "icon-color": "#0288d1",
-          "icon-scale": 1,
-          "icon-offset": [
-            32,
-            64
-          ],
-          "icon-offset-units": [
-            "pixels",
-            "insetPixels"
-          ],
-          "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
-        }
-      },
-      {
-        "type": "Feature",
-        "geometry": {
-          "type": "Point",
-          "coordinates": [
-            106.7032856,
-            10.7533304,
-            0
-          ]
-        },
-        "properties": {
-          "name": "PCCC quận 4",
-          "styleUrl": "#icon-1899-0288D1-nodesc",
-          "icon-opacity": 1,
-          "icon-color": "#0288d1",
-          "icon-scale": 1,
-          "icon-offset": [
-            32,
-            64
-          ],
-          "icon-offset-units": [
-            "pixels",
-            "insetPixels"
-          ],
-          "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
-        }
-      },
+      // {
+      //   "type": "Feature",
+      //   "geometry": {
+      //     "type": "Point",
+      //     "coordinates": [
+      //       106.6853651,
+      //       10.7684837,
+      //       0
+      //     ]
+      //   },
+      //   "properties": {
+      //     "name": "Tu Du Hospital",
+      //     "styleUrl": "#icon-1899-0288D1-nodesc",
+      //     "icon-opacity": 1,
+      //     "icon-color": "#0288d1",
+      //     "icon-scale": 1,
+      //     "icon-offset": [
+      //       32,
+      //       64
+      //     ],
+      //     "icon-offset-units": [
+      //       "pixels",
+      //       "insetPixels"
+      //     ],
+      //     "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
+      //   }
+      // },
+      // {
+      //   "type": "Feature",
+      //   "geometry": {
+      //     "type": "Point",
+      //     "coordinates": [
+      //       106.6595131,
+      //       10.7578646,
+      //       0
+      //     ]
+      //   },
+      //   "properties": {
+      //     "name": "Cho Ray Hospital",
+      //     "styleUrl": "#icon-1899-0288D1-nodesc",
+      //     "icon-opacity": 1,
+      //     "icon-color": "#0288d1",
+      //     "icon-scale": 1,
+      //     "icon-offset": [
+      //       32,
+      //       64
+      //     ],
+      //     "icon-offset-units": [
+      //       "pixels",
+      //       "insetPixels"
+      //     ],
+      //     "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
+      //   }
+      // },
+      // {
+      //   "type": "Feature",
+      //   "geometry": {
+      //     "type": "Point",
+      //     "coordinates": [
+      //       106.6812751,
+      //       10.7740246,
+      //       0
+      //     ]
+      //   },
+      //   "properties": {
+      //     "name": "Binh Dan Hospital",
+      //     "styleUrl": "#icon-1899-0288D1-nodesc",
+      //     "icon-opacity": 1,
+      //     "icon-color": "#0288d1",
+      //     "icon-scale": 1,
+      //     "icon-offset": [
+      //       32,
+      //       64
+      //     ],
+      //     "icon-offset-units": [
+      //       "pixels",
+      //       "insetPixels"
+      //     ],
+      //     "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
+      //   }
+      // },
+      // {
+      //   "type": "Feature",
+      //   "geometry": {
+      //     "type": "Point",
+      //     "coordinates": [
+      //       106.6713769,
+      //       10.7717971,
+      //       0
+      //     ]
+      //   },
+      //   "properties": {
+      //     "name": "Vạn Hạnh General Hospital",
+      //     "styleUrl": "#icon-1899-0288D1-nodesc",
+      //     "icon-opacity": 1,
+      //     "icon-color": "#0288d1",
+      //     "icon-scale": 1,
+      //     "icon-offset": [
+      //       32,
+      //       64
+      //     ],
+      //     "icon-offset-units": [
+      //       "pixels",
+      //       "insetPixels"
+      //     ],
+      //     "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
+      //   }
+      // },
+      // {
+      //   "type": "Feature",
+      //   "geometry": {
+      //     "type": "Point",
+      //     "coordinates": [
+      //       106.6577578,
+      //       10.7707138,
+      //       0
+      //     ]
+      //   },
+      //   "properties": {
+      //     "name": "District 11 Fire Fighting and Prevention Police Department",
+      //     "styleUrl": "#icon-1899-0288D1-nodesc",
+      //     "icon-opacity": 1,
+      //     "icon-color": "#0288d1",
+      //     "icon-scale": 1,
+      //     "icon-offset": [
+      //       32,
+      //       64
+      //     ],
+      //     "icon-offset-units": [
+      //       "pixels",
+      //       "insetPixels"
+      //     ],
+      //     "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
+      //   }
+      // },
+      // {
+      //   "type": "Feature",
+      //   "geometry": {
+      //     "type": "Point",
+      //     "coordinates": [
+      //       106.7032856,
+      //       10.7533304,
+      //       0
+      //     ]
+      //   },
+      //   "properties": {
+      //     "name": "PCCC quận 4",
+      //     "styleUrl": "#icon-1899-0288D1-nodesc",
+      //     "icon-opacity": 1,
+      //     "icon-color": "#0288d1",
+      //     "icon-scale": 1,
+      //     "icon-offset": [
+      //       32,
+      //       64
+      //     ],
+      //     "icon-offset-units": [
+      //       "pixels",
+      //       "insetPixels"
+      //     ],
+      //     "icon": "https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png"
+      //   }
+      // },
       {
         "type": "Feature",
         "geometry": {
@@ -599,7 +601,7 @@ require([
           "styleUrl": "#line-1267FF-5000-nodesc",
           "stroke-opacity": 1,
           "stroke": "#1267ff",
-          "stroke-width": 5
+          "stroke-width": 3
         }
       },
       {
@@ -1013,7 +1015,7 @@ require([
           "styleUrl": "#line-1267FF-5000-nodesc",
           "stroke-opacity": 1,
           "stroke": "#1267ff",
-          "stroke-width": 5
+          "stroke-width": 3
         }
       },
       {
@@ -2187,7 +2189,7 @@ require([
           "styleUrl": "#line-1267FF-5000-nodesc",
           "stroke-opacity": 1,
           "stroke": "#1267ff",
-          "stroke-width": 5
+          "stroke-width": 3
         }
       },
       {
@@ -2481,7 +2483,7 @@ require([
           "styleUrl": "#line-1267FF-5000-nodesc",
           "stroke-opacity": 1,
           "stroke": "#1267ff",
-          "stroke-width": 5
+          "stroke-width": 3
         }
       },
       {
@@ -2785,7 +2787,7 @@ require([
           "styleUrl": "#line-1267FF-5000-nodesc",
           "stroke-opacity": 1,
           "stroke": "#1267ff",
-          "stroke-width": 5
+          "stroke-width": 3
         }
       },
       {
@@ -3014,7 +3016,7 @@ require([
           "styleUrl": "#line-1267FF-5000-nodesc",
           "stroke-opacity": 1,
           "stroke": "#1267ff",
-          "stroke-width": 5
+          "stroke-width": 3
         }
       },
       {
@@ -6690,6 +6692,29 @@ require([
   const lineLayer = new GraphicsLayer();
   const pointLayer = new GraphicsLayer();
 
+  function getIconSymbol(name) {
+    let iconUrl = "https://cdn-icons-png.flaticon.com/512/684/684908.png"; // Pin map icon
+    
+    // Check name to pick proper icon
+    const lowerName = name.toLowerCase();
+    if (lowerName.includes("hospital") || lowerName.includes("bệnh viện")) {
+      iconUrl = "https://cdn-icons-png.flaticon.com/512/4521/4521422.png"; // Icon Bệnh viện
+    } else if (lowerName.includes("fire") || lowerName.includes("pccc")) {
+      iconUrl = "https://cdn-icons-png.flaticon.com/512/11809/11809765.png"; // Icon PCCC
+    }
+
+    return {
+      type: "picture-marker",
+      url: iconUrl,
+      width: "24px",
+      height: "24px"
+    };
+  }
+
+  function getRouteContent(route) {
+    return route.name
+  }
+
   geojsonData.features.forEach(feature => {
     const g = feature.geometry;
     const p = feature.properties || {};
@@ -6703,16 +6728,11 @@ require([
           longitude: g.coordinates[0],
           latitude: g.coordinates[1]
         }),
-        symbol: {
-          type: "simple-marker",
-          color: p["icon-color"] || "#0288d1",
-          size: 9,
-          outline: { color: "white", width: 1.5 }
-        },
+        symbol: getIconSymbol(p.name || ""), // Get icon from defined func
         attributes: p,
         popupTemplate: {
           title: "{name}",
-          content: "Point"
+          content: "<div style='padding:5px;'><b>Loại đối tượng:</b> Điểm vị trí<br><b>Tọa độ:</b> " + g.coordinates[1].toFixed(4) + ", " + g.coordinates[0].toFixed(4) + "</div>"
         }
       });
       pointLayer.add(graphic);
@@ -6726,13 +6746,13 @@ require([
         }),
         symbol: {
           type: "simple-line",
-          color: p.stroke || "#1267ff",
-          width: p["stroke-width"] || 4
+          color: p.stroke,
+          width: p["stroke-width"] || 3
         },
         attributes: p,
         popupTemplate: {
           title: "{name}",
-          content: "Route"
+          content: getRouteContent(p)
         }
       });
       lineLayer.add(graphic);
@@ -6740,14 +6760,22 @@ require([
 
     /* ---------- POLYGON ---------- */
     else if (g.type === "Polygon") {
+      const fillColorPolygon = new Color(p.fill);
+      fillColorPolygon.a = p["fill-opacity"] || 0.3
+
+      const strokeColorPolygon = new Color(p.stroke);
+      strokeColorPolygon.a = p["stroke-opacity"] || 1
+      strokeColorPolygon.width = p["stroke-width"] || 1.2
+
+
       graphic = new Graphic({
         geometry: new Polygon({
           rings: g.coordinates[0].map(c => [c[0], c[1]])
         }),
         symbol: {
           type: "simple-fill",
-          color: [255, 200, 200, 0.3],
-          outline: { color: "#d32f2f", width: 1 }
+          color: fillColorPolygon,
+          outline: strokeColorPolygon
         },
         attributes: p,
         popupTemplate: {
