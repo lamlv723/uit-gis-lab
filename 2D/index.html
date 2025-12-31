@@ -6332,22 +6332,57 @@ require([
   /* =======================
      Config
   ======================= */
+  // Lines
   const STROKE_COLOR_LINE = "#1267ff"
   const STROKE_WIDTH_LINE = 2
 
+  // Polygon
   const FILL_COLOR_POLYGON = "#a52714"
   const FILL_OPACITY_POLYGON = 0.3
   const STROKE_COLOR_POLYGON = "#000000"
   const STROKE_OPACITY_POLYGON = 1
   const STROKE_WIDTH_POLYGON = 1.2
 
-  const PIN_ICON = "https://cdn-icons-png.flaticon.com/512/149/149059.png"
-  const HOSPITAL_ICON = "https://cdn-icons-png.flaticon.com/512/4521/4521422.png"
-  const FIRE_STATION_ICON = "https://cdn-icons-png.flaticon.com/512/11809/11809765.png"
-  const AMBULANCE_ICON = "https://cdn-icons-png.flaticon.com/512/2894/2894975.png"
-  const FIRE_TRUCK_ICON = "https://cdn-icons-png.flaticon.com/512/10695/10695105.png"
+  // Icons
+  const USE_LOCAL_ICONS = false; 
 
-  // Destination Marker Style (Circle Point)
+  // Define both online and local source for fallback if needed
+  const ICON_SOURCES = {
+    PIN: {
+      online: "https://cdn-icons-png.flaticon.com/512/149/149059.png",
+      local: "./icons/pin.png"
+    },
+    HOSPITAL: {
+      online: "https://cdn-icons-png.flaticon.com/512/4521/4521422.png",
+      local: "./icons/hospital.png"
+    },
+    FIRE_STATION: {
+      online: "https://cdn-icons-png.flaticon.com/512/11809/11809765.png",
+      local: "./icons/fire_station.png"
+    },
+    AMBULANCE: {
+      online: "https://cdn-icons-png.flaticon.com/512/2894/2894975.png",
+      local: "./icons/ambulance.png"
+    },
+    FIRE_TRUCK: {
+      online: "https://cdn-icons-png.flaticon.com/512/10695/10695105.png",
+      local: "./icons/fire_truck.png"
+    }
+  };
+
+  function getIconPath(key) {
+    return USE_LOCAL_ICONS ? ICON_SOURCES[key].local : ICON_SOURCES[key].online;
+  }
+
+  const PIN_ICON = getIconPath("PIN");
+  const HOSPITAL_ICON = getIconPath("HOSPITAL");
+  const FIRE_STATION_ICON = getIconPath("FIRE_STATION");
+  const AMBULANCE_ICON = getIconPath("AMBULANCE");
+  const FIRE_TRUCK_ICON = getIconPath("FIRE_TRUCK");
+  const ICON_WIDTH = "24px";
+  const ICON_HEIGHT = "24px";
+
+  // Destination point for route (Circle Point)
   const DESTINATION_SYMBOL = {
     type: "simple-marker",
     style: "circle",
@@ -6417,8 +6452,8 @@ require([
       symbol: {
         type: "picture-marker",
         url: startIconUrl,
-        width: "28px",
-        height: "28px"
+        width: ICON_WIDTH,
+        height: ICON_HEIGHT
       },
       popupTemplate: { title: "Điểm bắt đầu", content: name }
     });
@@ -6449,8 +6484,8 @@ require([
         symbol: {
           type: "picture-marker",
           url: getIconForPoint(p),
-          width: "24px",
-          height: "24px"
+          width: ICON_WIDTH,
+          height: ICON_HEIGHT
         },
         attributes: p,
         popupTemplate: {
